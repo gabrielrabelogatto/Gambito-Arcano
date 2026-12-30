@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/magic/SpellData.gd" id="1_spell"]
+
+[resource]
+script = ExtResource("1_spell")
+id = "sussurro_no_relogio"
+display_name = "Sussurro no Relógio"
+description = "Congela o seu relógio por 15 segundos e drena 10 segundos do relógio do adversário."
+tier = 1
+ether_cost = 2
+base_suspicion = 15.0
+requires_target_square = false
+target_filter = "none"

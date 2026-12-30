@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/magic/SpellData.gd" id="1_spell"]
+
+[resource]
+script = ExtResource("1_spell")
+id = "olho_do_oraculo"
+display_name = "Olho do Oráculo"
+description = "Revela a melhor jogada recomendada na posição atual com um brilho arcano discreto."
+tier = 1
+ether_cost = 2
+base_suspicion = 10.0
+requires_target_square = false
+target_filter = "none"

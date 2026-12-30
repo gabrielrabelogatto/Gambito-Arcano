@@ -1,8 +1,12 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/MatchController.gd" id="1_ctrl"]
 [ext_resource type="PackedScene" path="res://scenes/match/ChessBoard3D.tscn" id="2_board"]
 [ext_resource type="PackedScene" path="res://scenes/ui/MatchHUD.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/magic/SpellSystem.gd" id="4_spells"]
+[ext_resource type="Script" path="res://scripts/magic/SuspicionSystem.gd" id="5_susp"]
+[ext_resource type="Script" path="res://scripts/characters/OpponentPresence3D.gd" id="6_opp"]
+[ext_resource type="Script" path="res://scripts/characters/JudgePatrol3D.gd" id="7_judge"]
 
 [sub_resource type="Environment" id="Environment_club"]
 background_mode = 1
@@ -44,6 +48,20 @@ mesh = SubResource("BoxMesh_table")
 surface_material_override/0 = SubResource("Mat_table")
 
 [node name="ChessBoard3D" parent="." instance=ExtResource("2_board")]
+
+[node name="Opponent3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -0.58)
+script = ExtResource("6_opp")
+
+[node name="Judge3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, -0.45, -1.25)
+script = ExtResource("7_judge")
+
+[node name="SpellSystem" type="Node" parent="."]
+script = ExtResource("4_spells")
+
+[node name="SuspicionSystem" type="Node" parent="."]
+script = ExtResource("5_susp")
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0.56, 0.62)

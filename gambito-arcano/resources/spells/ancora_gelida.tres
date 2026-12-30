@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/magic/SpellData.gd" id="1_spell"]
+
+[resource]
+script = ExtResource("1_spell")
+id = "ancora_gelida"
+display_name = "Âncora Gélida"
+description = "Congela uma peça inimiga (exceto o Rei) por 1 turno inteiro, impedindo o rival de movê-la."
+tier = 2
+ether_cost = 4
+base_suspicion = 25.0
+requires_target_square = true
+target_filter = "enemy_piece"

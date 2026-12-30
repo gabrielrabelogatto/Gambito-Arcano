@@ -235,10 +235,10 @@ gambito-arcano/
 - [x] Adicionar Relógio de Xadrez e tela de fim de partida (Xeque-Mate / Empate / Tempo).
 
 ### Fase 2 — Magia, Trapaça e Suspeita
-- [ ] Implementar `SpellData`, barra de Éter e `SuspicionSystem`.
-- [ ] Criar a **Visão Arcana** (shader + UI do Grimório de Bolso).
-- [ ] Implementar os 3 primeiros feitiços jogáveis (*Olho do Oráculo*, *Sussurro no Relógio*, *Âncora Gélida*).
-- [ ] Adicionar estados de atenção do Oponente e patrulha básica do Juiz 3D no salão.
+- [x] Implementar `SpellData`, barra de Éter e `SuspicionSystem`.
+- [x] Criar a **Visão Arcana** (shader + UI do Grimório de Bolso).
+- [x] Implementar os 3 primeiros feitiços jogáveis (*Olho do Oráculo*, *Sussurro no Relógio*, *Âncora Gélida*).
+- [x] Adicionar estados de atenção do Oponente e patrulha básica do Juiz 3D no salão.
 
 ### Fase 3 — Campanha, Exploração 3D e Treino
 - [ ] Montar cenas 3D iniciais: Clube Local e Biblioteca do Velho Orin.

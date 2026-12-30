@@ -1,10 +1,11 @@
 class_name ChessBoard3D
 extends Node3D
 ## Tabuleiro 3D interativo de Gambito Arcano com peças procedurais (substituíveis por .glb),
-## seleção por Raycast no plano do tabuleiro, destaques visuais e animações suaves.
+## seleção por Raycast no plano do tabuleiro, destaques arcanos/gelo e animações suaves.
 
 signal promotion_requested(from_sq: int, to_sq: int, color: int)
 signal status_updated(status_info: Dictionary, active_color: int)
+signal spell_target_clicked(square: int)
 
 @export var square_size: float = 0.08
 @export var board_height: float = 0.02
@@ -18,6 +19,9 @@ var selected_square: int = -1
 var selected_legal_moves: Array[Dictionary] = []
 var last_move_from: int = -1
 var last_move_to: int = -1
+var oracle_hint_from: int = -1
+var oracle_hint_to: int = -1
+var is_spell_targeting: bool = false
 var is_locked: bool = false
 var is_game_over: bool = false
 var pending_promotion_moves: Array[Dictionary] = []
@@ -37,6 +41,8 @@ var _mat_highlight_move: StandardMaterial3D
 var _mat_highlight_capture: StandardMaterial3D
 var _mat_highlight_last: StandardMaterial3D
 var _mat_highlight_check: StandardMaterial3D
+var _mat_highlight_oracle: StandardMaterial3D
+var _mat_highlight_frozen: StandardMaterial3D
 
 
 func _ready() -> void:
@@ -58,6 +64,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		var sq: int = _raycast_square_from_mouse(event.position)
+		if is_spell_targeting:
+			if sq != -1:
+				spell_target_clicked.emit(sq)
+			return
+
 		if sq != -1:
 			_handle_square_click(sq)
 		else:
@@ -71,6 +82,9 @@ func reset_board(fen: String = ChessState.START_FEN) -> void:
 	pending_promotion_moves.clear()
 	last_move_from = -1
 	last_move_to = -1
+	oracle_hint_from = -1
+	oracle_hint_to = -1
+	is_spell_targeting = false
 	is_locked = false
 	is_game_over = false
 	_rebuild_all_pieces()
@@ -78,10 +92,20 @@ func reset_board(fen: String = ChessState.START_FEN) -> void:
 	_emit_current_status()
 
 
+func set_oracle_hint(from_sq: int, to_sq: int) -> void:
+	oracle_hint_from = from_sq
+	oracle_hint_to = to_sq
+	_refresh_highlights()
+
+
+func refresh_visuals() -> void:
+	_rebuild_all_pieces()
+	_refresh_highlights()
+
+
 func undo_player_turn() -> bool:
 	if is_locked or state.move_history.is_empty():
 		return false
-	# Se IA ativa e está na vez do jogador, desfaz o lance da IA + lance do jogador
 	if ai_enabled and state.side_to_move == player_color and state.move_history.size() >= 2:
 		ChessRules.undo_last_move(state)
 		ChessRules.undo_last_move(state)
@@ -93,6 +117,8 @@ func undo_player_turn() -> bool:
 	selected_legal_moves.clear()
 	last_move_from = -1
 	last_move_to = -1
+	oracle_hint_from = -1
+	oracle_hint_to = -1
 	_rebuild_all_pieces()
 	_refresh_highlights()
 	_emit_current_status()
@@ -119,7 +145,6 @@ func square_to_world(square: int) -> Vector3:
 
 
 func _handle_square_click(sq: int) -> void:
-	# Verifica se o clique é o destino de um lance legal da peça selecionada
 	if selected_square != -1:
 		var matching_moves: Array[Dictionary] = []
 		for m in selected_legal_moves:
@@ -130,13 +155,11 @@ func _handle_square_click(sq: int) -> void:
 			_execute_move(matching_moves[0])
 			return
 		elif matching_moves.size() > 1:
-			# Promoção de peão: pede escolha na HUD
 			pending_promotion_moves = matching_moves
 			var color: int = ChessState.piece_color(int(matching_moves[0]["piece"]))
 			promotion_requested.emit(selected_square, sq, color)
 			return
 
-	# Seleciona uma peça da cor ativa
 	var piece: int = state.get_piece(sq)
 	if piece != ChessState.EMPTY and ChessState.piece_color(piece) == state.side_to_move:
 		selected_square = sq
@@ -155,10 +178,11 @@ func _execute_move(move: Dictionary) -> void:
 	ChessRules.apply_move(state, move, true)
 	last_move_from = from_sq
 	last_move_to = to_sq
+	oracle_hint_from = -1
+	oracle_hint_to = -1
 	selected_square = -1
 	selected_legal_moves.clear()
 
-	# Animação suave da peça antes de sincronizar o tabuleiro
 	if moving_node != null and is_instance_valid(moving_node):
 		var start_pos: Vector3 = moving_node.position
 		var end_pos: Vector3 = square_to_world(to_sq)
@@ -182,7 +206,6 @@ func _execute_move(move: Dictionary) -> void:
 
 	is_locked = false
 
-	# Turno da IA
 	if ai_enabled and state.side_to_move != player_color:
 		_trigger_ai_turn()
 
@@ -272,6 +295,8 @@ func _init_materials() -> void:
 	_mat_highlight_capture = _make_glow_material(Color(0.95, 0.20, 0.28, 0.72), Color(1.0, 0.2, 0.3), 1.8)
 	_mat_highlight_last = _make_glow_material(Color(0.32, 0.68, 0.95, 0.35), Color(0.25, 0.55, 0.85), 0.7)
 	_mat_highlight_check = _make_glow_material(Color(0.95, 0.12, 0.12, 0.72), Color(1.0, 0.1, 0.1), 2.2)
+	_mat_highlight_oracle = _make_glow_material(Color(0.20, 0.95, 0.82, 0.75), Color(0.18, 1.0, 0.88), 2.4)
+	_mat_highlight_frozen = _make_glow_material(Color(0.35, 0.78, 1.0, 0.78), Color(0.30, 0.85, 1.0), 2.2)
 
 
 func _make_glow_material(albedo: Color, emission: Color, energy: float) -> StandardMaterial3D:
@@ -289,7 +314,6 @@ func _build_board_geometry() -> void:
 	for c in _squares_root.get_children():
 		c.queue_free()
 
-	# Moldura externa de madeira
 	var frame_mesh := BoxMesh.new()
 	var total_span: float = square_size * 8.0 + 0.07
 	frame_mesh.size = Vector3(total_span, board_height * 1.15, total_span)
@@ -300,7 +324,6 @@ func _build_board_geometry() -> void:
 	frame_inst.position = Vector3(0.0, -board_height * 0.62, 0.0)
 	_squares_root.add_child(frame_inst)
 
-	# 64 casas do tabuleiro
 	var tile_mesh := BoxMesh.new()
 	tile_mesh.size = Vector3(square_size * 0.99, board_height, square_size * 0.99)
 	for sq in range(64):
@@ -337,6 +360,17 @@ func _refresh_highlights() -> void:
 		_add_square_highlight(last_move_from, _mat_highlight_last, 0.94)
 	if last_move_to != -1:
 		_add_square_highlight(last_move_to, _mat_highlight_last, 0.94)
+
+	# Casas congeladas pela Âncora Gélida
+	for frozen_sq in state.frozen_squares.keys():
+		if int(state.frozen_squares[frozen_sq]) > 0:
+			_add_square_highlight(int(frozen_sq), _mat_highlight_frozen, 0.96)
+
+	# Sugestão do feitiço Olho do Oráculo
+	if oracle_hint_from != -1:
+		_add_square_highlight(oracle_hint_from, _mat_highlight_oracle, 0.92)
+	if oracle_hint_to != -1:
+		_add_square_highlight(oracle_hint_to, _mat_highlight_oracle, 0.92)
 
 	if ChessRules.is_in_check(state, state.side_to_move):
 		var king_sq: int = state.find_king(state.side_to_move)
@@ -381,12 +415,10 @@ func _add_move_dot(sq: int, mat: StandardMaterial3D) -> void:
 
 
 func _create_piece_node(piece: int) -> Node3D:
-	## Fábrica de peças 3D procedurais. Futuramente, basta carregar os .glb de res://assets/models/ aqui.
 	var root := Node3D.new()
 	var mat: StandardMaterial3D = _mat_white_piece if piece > 0 else _mat_black_piece
 	var ptype: int = ChessState.piece_type(piece)
 
-	# Base comum
 	_add_cylinder(root, 0.025, 0.027, 0.012, Vector3(0.0, 0.006, 0.0), mat)
 
 	match ptype:

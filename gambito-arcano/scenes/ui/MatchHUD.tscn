@@ -1,6 +1,13 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/MatchHUD.gd" id="1_hud"]
+[ext_resource type="Shader" path="res://shaders/arcane_vision.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_arcane"]
+shader = ExtResource("2_shader")
+shader_parameter/intensity = 0.0
+shader_parameter/arcane_color = Color(0.45, 0.22, 0.95, 1)
+shader_parameter/accent_color = Color(0.18, 0.85, 0.95, 1)
 
 [node name="MatchHUD" type="CanvasLayer"]
 script = ExtResource("1_hud")
@@ -14,46 +21,167 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="ArcaneVisionOverlay" type="ColorRect" parent="Root"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_arcane")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="TopBar" type="PanelContainer" parent="Root"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 16.0
-offset_top = 14.0
+offset_top = 12.0
 offset_right = -16.0
-offset_bottom = 66.0
+offset_bottom = 84.0
 grow_horizontal = 2
 
 [node name="Margin" type="MarginContainer" parent="Root/TopBar"]
 layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 8
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 6
 
-[node name="HBox" type="HBoxContainer" parent="Root/TopBar/Margin"]
+[node name="VBox" type="VBoxContainer" parent="Root/TopBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HBox" type="HBoxContainer" parent="Root/TopBar/Margin/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="OpponentLabel" type="Label" parent="Root/TopBar/Margin/HBox"]
+[node name="OpponentLabel" type="Label" parent="Root/TopBar/Margin/VBox/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Léo — Clube Local (ELO 600)"
 
-[node name="StatusLabel" type="Label" parent="Root/TopBar/Margin/HBox"]
+[node name="StatusLabel" type="Label" parent="Root/TopBar/Margin/VBox/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Sua vez (Brancas)"
 horizontal_alignment = 1
 
-[node name="OpponentClockLabel" type="Label" parent="Root/TopBar/Margin/HBox"]
+[node name="OpponentClockLabel" type="Label" parent="Root/TopBar/Margin/VBox/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "10:00"
 horizontal_alignment = 2
+
+[node name="StealthLabel" type="Label" parent="Root/TopBar/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Rival: Observando  |  Juiz: Patrulhando Longe"
+horizontal_alignment = 1
+
+[node name="MetersPanel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 96.0
+offset_right = 276.0
+offset_bottom = 204.0
+
+[node name="Margin" type="MarginContainer" parent="Root/MetersPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Root/MetersPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EtherLabel" type="Label" parent="Root/MetersPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Éter: 4 / 10"
+
+[node name="EtherBar" type="ProgressBar" parent="Root/MetersPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 10.0
+value = 4.0
+show_percentage = false
+
+[node name="SuspicionLabel" type="Label" parent="Root/MetersPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Suspeita: 0% (Limpo)"
+
+[node name="SuspicionBar" type="ProgressBar" parent="Root/MetersPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 100.0
+value = 0.0
+show_percentage = false
+
+[node name="FeedbackLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -172.0
+offset_right = -24.0
+offset_bottom = -144.0
+grow_horizontal = 2
+grow_vertical = 0
+text = ""
+horizontal_alignment = 1
+
+[node name="GrimoirePanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = -136.0
+offset_right = -120.0
+offset_bottom = -78.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="Root/GrimoirePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="HBoxContainer" parent="Root/GrimoirePanel/Margin"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="SpellBtn1" type="Button" parent="Root/GrimoirePanel/Margin/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "[1] Olho do Oráculo (2 Éter)"
+
+[node name="SpellBtn2" type="Button" parent="Root/GrimoirePanel/Margin/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "[2] Sussurro no Relógio (2 Éter)"
+
+[node name="SpellBtn3" type="Button" parent="Root/GrimoirePanel/Margin/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "[3] Âncora Gélida (4 Éter)"
 
 [node name="BottomBar" type="PanelContainer" parent="Root"]
 layout_mode = 1
@@ -77,13 +205,18 @@ theme_override_constants/margin_bottom = 8
 
 [node name="HBox" type="HBoxContainer" parent="Root/BottomBar/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
 [node name="PlayerLabel" type="Label" parent="Root/BottomBar/Margin/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Kael (ELO 500)"
+
+[node name="ArcaneButton" type="Button" parent="Root/BottomBar/Margin/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Visão Arcana [Q]"
 
 [node name="CameraButton" type="Button" parent="Root/BottomBar/Margin/HBox"]
 unique_name_in_owner = true
