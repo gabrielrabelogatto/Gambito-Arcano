@@ -228,11 +228,11 @@ gambito-arcano/
 ## 8. Roadmap de Desenvolvimento
 
 ### Fase 1 — Vertical Slice do Tabuleiro 3D (MVP Jogável)
-- [ ] Configurar Autoloads base (`EventBus`, `GameManager`).
-- [ ] Implementar motor completo de xadrez em GDScript (`ChessState`, `MoveGenerator`, `ChessRules`).
-- [ ] Criar cena `ChessBoard3D.tscn` (usando placeholders geométricos até os `.glb` de `sculta_props` chegarem) com seleção via Raycast 3D e destaque de casas legais.
-- [ ] Implementar `ChessAI.gd` (Minimax + Alfa-Beta) e alternância de câmera (Mesa ↔ Tática).
-- [ ] Adicionar Relógio de Xadrez e tela de fim de partida (Xeque-Mate / Empate / Tempo).
+- [x] Configurar Autoloads base (`EventBus`, `GameManager`).
+- [x] Implementar motor completo de xadrez em GDScript (`ChessState`, `MoveGenerator`, `ChessRules`).
+- [x] Criar cena `ChessBoard3D.tscn` (usando placeholders geométricos até os `.glb` de `sculta_props` chegarem) com seleção via Raycast 3D e destaque de casas legais.
+- [x] Implementar `ChessAI.gd` (Minimax + Alfa-Beta) e alternância de câmera (Mesa ↔ Tática).
+- [x] Adicionar Relógio de Xadrez e tela de fim de partida (Xeque-Mate / Empate / Tempo).
 
 ### Fase 2 — Magia, Trapaça e Suspeita
 - [ ] Implementar `SpellData`, barra de Éter e `SuspicionSystem`.

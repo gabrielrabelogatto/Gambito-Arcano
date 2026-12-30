@@ -1,0 +1,209 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/MatchHUD.gd" id="1_hud"]
+
+[node name="MatchHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 66.0
+grow_horizontal = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/TopBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="HBoxContainer" parent="Root/TopBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="OpponentLabel" type="Label" parent="Root/TopBar/Margin/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Léo — Clube Local (ELO 600)"
+
+[node name="StatusLabel" type="Label" parent="Root/TopBar/Margin/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sua vez (Brancas)"
+horizontal_alignment = 1
+
+[node name="OpponentClockLabel" type="Label" parent="Root/TopBar/Margin/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "10:00"
+horizontal_alignment = 2
+
+[node name="BottomBar" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -68.0
+offset_right = -16.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="Root/BottomBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="HBoxContainer" parent="Root/BottomBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayerLabel" type="Label" parent="Root/BottomBar/Margin/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Kael (ELO 500)"
+
+[node name="CameraButton" type="Button" parent="Root/BottomBar/Margin/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Câmera: Mesa [Tab]"
+
+[node name="UndoButton" type="Button" parent="Root/BottomBar/Margin/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Desfazer [Z]"
+
+[node name="RestartButton" type="Button" parent="Root/BottomBar/Margin/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reiniciar"
+
+[node name="PlayerClockLabel" type="Label" parent="Root/BottomBar/Margin/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "10:00"
+horizontal_alignment = 2
+
+[node name="PromotionPanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -55.0
+offset_right = 190.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/PromotionPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Root/PromotionPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Root/PromotionPanel/Margin/VBox"]
+layout_mode = 2
+text = "Escolha a promoção do Peão:"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Root/PromotionPanel/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="PromoQueenBtn" type="Button" parent="Root/PromotionPanel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Dama"
+
+[node name="PromoRookBtn" type="Button" parent="Root/PromotionPanel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Torre"
+
+[node name="PromoBishopBtn" type="Button" parent="Root/PromotionPanel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Bispo"
+
+[node name="PromoKnightBtn" type="Button" parent="Root/PromotionPanel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cavalo"
+
+[node name="EndPanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -78.0
+offset_right = 210.0
+offset_bottom = 78.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/EndPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="Root/EndPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="EndTitleLabel" type="Label" parent="Root/EndPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "FIM DE PARTIDA"
+horizontal_alignment = 1
+
+[node name="EndDetailLabel" type="Label" parent="Root/EndPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Novo ELO: 500"
+horizontal_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="Root/EndPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Jogar Novamente"

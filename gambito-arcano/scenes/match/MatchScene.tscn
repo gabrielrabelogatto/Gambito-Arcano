@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/MatchController.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/match/ChessBoard3D.tscn" id="2_board"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MatchHUD.tscn" id="3_hud"]
+
+[sub_resource type="Environment" id="Environment_club"]
+background_mode = 1
+background_color = Color(0.05, 0.045, 0.07, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.28, 0.25, 0.34, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_table"]
+size = Vector3(1.5, 0.06, 1.15)
+
+[sub_resource type="StandardMaterial3D" id="Mat_table"]
+albedo_color = Color(0.11, 0.07, 0.05, 1)
+roughness = 0.62
+
+[node name="MatchScene" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_club")
+
+[node name="WarmLampLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.15)
+light_color = Color(1, 0.89, 0.72, 1)
+light_energy = 2.4
+shadow_enabled = true
+omni_range = 4.5
+
+[node name="ArcaneRimLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.65, -0.65)
+light_color = Color(0.58, 0.42, 1, 1)
+light_energy = 1.1
+omni_range = 3.5
+
+[node name="TableMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.055, 0)
+mesh = SubResource("BoxMesh_table")
+surface_material_override/0 = SubResource("Mat_table")
+
+[node name="ChessBoard3D" parent="." instance=ExtResource("2_board")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0.56, 0.62)
+current = true
+fov = 48.0
+
+[node name="MatchHUD" parent="." instance=ExtResource("3_hud")]
